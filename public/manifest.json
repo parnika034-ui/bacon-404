@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "BACON_404",
+  "short_name": "BACON_404",
+  "description": "3-level cyberpunk 2D action-platformer with gravity inversion and timeline rollback.",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#05030e",
+  "theme_color": "#05030e",
+  "categories": ["games", "action", "entertainment"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [{"src":"/shot_1.png","sizes":"1809x997","type":"image/png","form_factor":"wide","label":"BACON_404 Gameplay"},{"src":"/shot_2.png","sizes":"1834x1003","type":"image/png","form_factor":"wide","label":"BACON_404 Gameplay"},{"src":"/shot_3.png","sizes":"1410x870","type":"image/png","form_factor":"wide","label":"BACON_404 Gameplay"},{"src":"/shot_4.png","sizes":"1324x733","type":"image/png","form_factor":"wide","label":"BACON_404 Gameplay"},{"src":"/shot_5.png","sizes":"1846x1012","type":"image/png","form_factor":"wide","label":"BACON_404 Gameplay"},{"src":"/shot_6.png","sizes":"1803x1060","type":"image/png","form_factor":"wide","label":"BACON_404 Gameplay"},{"src":"/shot_7.png","sizes":"1842x996","type":"image/png","form_factor":"wide","label":"BACON_404 Gameplay"},{"src":"/shot_8.png","sizes":"1797x921","type":"image/png","form_factor":"wide","label":"BACON_404 Gameplay"}]
+}

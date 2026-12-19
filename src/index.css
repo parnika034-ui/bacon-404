@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+:root {
+  --font-pixel: "Press Start 2P", monospace;
+  --font-mono-hud: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-ui: "Space Grotesk", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  background: #05030d;
+  font-family: var(--font-ui);
+  box-sizing: border-box;
+}
+
+/* Tailwind utility fallbacks for overscroll-behavior, touch-action, user-select */
+.overscroll-none {
+  overscroll-behavior: none;
+}
+.touch-none {
+  touch-action: none;
+}
+.select-none {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Safe-area inset utilities for mobile devices with notches/cutouts */
+.safe-area-inset-left {
+  padding-left: env(safe-area-inset-left);
+}
+.safe-area-inset-right {
+  padding-right: env(safe-area-inset-right);
+}
+.safe-area-inset-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-area-inset-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.safe-area-padding {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Clamp utility for fluid responsive typography and sizing */
+@utility clamp-text {
+  font-size: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.font-mono-hud {
+  font-family: var(--font-mono-hud);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Optional CRT scanlines overlay — strictly hidden by default (crtOn = false) */
+#scanlines {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.24) 3px,
+    rgba(0, 0, 0, 0.24) 4px
+  );
+}
+
+/* Pixelated rendering for character and enemy sprites */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Subtle fighter hover tooltip animation */
+.fighter-card .ability-tooltip {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fighter-card:hover .ability-tooltip,
+.fighter-card:focus-within .ability-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Title logo chromatic shadow */
+.title-logo-shadow {
+  text-shadow:
+    0 4px 0 #3b0764,
+    0 0 28px rgba(56, 189, 248, 0.45),
+    -3px 0 0 rgba(244, 63, 94, 0.55),
+    3px 0 0 rgba(56, 189, 248, 0.55);
+}
+
+/* Clean custom range input for volume */
+input[type="range"].cyber-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 140px;
+  height: 6px;
+  background: #1e293b;
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type="range"].cyber-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: #38bdf8;
+  border: 2px solid #e0f2fe;
+  cursor: pointer;
+}
+
+input[type="range"].cyber-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: #38bdf8;
+  border: 2px solid #e0f2fe;
+  cursor: pointer;
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes glitchSkew {
+  0%, 92%, 100% {
+    transform: skewX(0deg);
+    text-shadow:
+      -2px 0 rgba(244, 63, 94, 0.75),
+      2px 0 rgba(56, 189, 248, 0.85),
+      0 0 24px rgba(56, 189, 248, 0.5);
+  }
+  94% {
+    transform: skewX(-6deg);
+    text-shadow:
+      -4px 0 rgba(244, 63, 94, 0.95),
+      4px 0 rgba(56, 189, 248, 0.95),
+      0 0 32px rgba(192, 132, 252, 0.8);
+  }
+  96% {
+    transform: skewX(4deg);
+    text-shadow:
+      3px 0 rgba(250, 204, 21, 0.85),
+      -3px 0 rgba(56, 189, 248, 0.95),
+      0 0 26px rgba(56, 189, 248, 0.7);
+  }
+}
+
+@keyframes undoPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.55), 0 0 42px rgba(254, 240, 138, 0.28);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(250, 204, 21, 0.92), 0 0 70px rgba(255, 255, 255, 0.45);
+    transform: scale(1.04);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-24px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.orbit-cw {
+  animation: orbitSpin 12s linear infinite;
+}
+
+.orbit-ccw {
+  animation: orbitSpinReverse 8s linear infinite;
+}
+
+.glitch-neon {
+  animation: glitchSkew 3.4s infinite ease-in-out;
+}
+
+.undo-pulse-btn {
+  animation: undoPulse 1.5s infinite ease-in-out;
+}
+
+.story-slide-enter {
+  animation: slideInRight 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+

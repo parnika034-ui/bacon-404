@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BACON_404</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Full-screen pixelated background canvas -->
+    <canvas id="bg-canvas"></canvas>
+    <div id="scanlines"></div>
+
+    <!-- Top Status Header -->
+    <header id="top-header">
+        <div class="status-pill" id="status-pill">
+            <img id="status-portrait" class="status-portrait" src="assets/bacon_portrait.png" alt="Portrait">
+            <div class="status-info">
+                <span id="active-name" class="status-name">KAIRO-404</span>
+                <span id="active-sub" class="status-sub">Cyan Plasma Katana</span>
+            </div>
+        </div>
+        <div class="status-controls">
+            <button id="btn-cruise" class="cruise-btn">✨ Cruise</button>
+            <button id="btn-sound" class="sound-btn">🔊</button>
+        </div>
+    </header>
+
+    <!-- Main Title Screen -->
+    <div id="screen-title" class="overlay active">
+        <div class="cosmic-container">
+            <h1 id="title-logo">BACON_404</h1>
+            <p id="title-tagline">STOLEN PIXEL MODELS · ZERO MERCY · 60:00 LEFT.</p>
+
+            <!-- Quick-Equip Fighter Row with Hover Ability Cards -->
+            <div id="fighter-row" class="fighter-row">
+                <!-- KAIRO-404 Card -->
+                <div class="fighter-card" data-fighter="kairo">
+                    <img class="fighter-img" src="assets/bacon_sprite.jpg" alt="KAIRO-404">
+                    <div class="fighter-name">KAIRO-404</div>
+                    <div class="fighter-weapon">Neon Blade Striker</div>
+                    <!-- Ability Card Tooltip -->
+                    <div class="ability-tooltip">
+                        <div class="tooltip-title">KAIRO-404</div>
+                        <div class="tooltip-sub">Neon Blade Striker · Cyan Plasma Katana</div>
+                        <p class="tooltip-desc">High-speed cyber swordsman armed with a phase-forged cyan plasma katana and twin-spectrum visor.</p>
+                        <div class="tooltip-stats">
+                            <div class="stat-row"><span>Power</span><div class="stat-bar cyan"><div style="width:80%"></div></div><span>4/5</span></div>
+                            <div class="stat-row"><span>Agility</span><div class="stat-bar gold"><div style="width:100%"></div></div><span>5/5</span></div>
+                            <div class="stat-row"><span>Range</span><div class="stat-bar purple"><div style="width:60%"></div></div><span>3/5</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VEX-01 Card -->
+                <div class="fighter-card" data-fighter="vex">
+                    <img class="fighter-img" src="assets/guest_sprite.jpg" alt="VEX-01">
+                    <div class="fighter-name">VEX-01</div>
+                    <div class="fighter-weapon">Singularity Core Orb</div>
+                    <!-- Ability Card Tooltip -->
+                    <div class="ability-tooltip">
+                        <div class="tooltip-title">VEX-01</div>
+                        <div class="tooltip-sub">Crimson Void Rogue · Singularity Core Orb</div>
+                        <p class="tooltip-desc">Stealth-hooded technomancer channeling unstable crimson singularity spheres from deep orbit.</p>
+                        <div class="tooltip-stats">
+                            <div class="stat-row"><span>Power</span><div class="stat-bar crimson"><div style="width:100%"></div></div><span>5/5</span></div>
+                            <div class="stat-row"><span>Agility</span><div class="stat-bar gold"><div style="width:80%"></div></div><span>4/5</span></div>
+                            <div class="stat-row"><span>Range</span><div class="stat-bar purple"><div style="width:100%"></div></div><span>5/5</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p id="equip-hint">Click either fighter to equip · Active Player: KAIRO-404</p>
+
+            <!-- Vertical Button Stack (Character Select removed) -->
+            <div class="btn-stack">
+                <button id="btn-start" class="btn-start">[ START ]</button>
+                <button id="btn-settings" class="btn-secondary">[ SETTINGS ]</button>
+                <button id="btn-rules" class="btn-secondary">[ RULES & CONDITIONS ]</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="modal-settings" class="overlay hidden modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>SETTINGS</h2>
+                <p class="modal-sub">Audio, CRT glass filter, and cosmic backdrop speed</p>
+                <button id="btn-settings-close" class="modal-close">X</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-row">
+                    <label>Arcade UI Audio</label>
+                    <button id="btn-audio-toggle" class="toggle-btn active">🔊 On</button>
+                </div>
+                <div class="setting-row">
+                    <label>Volume Level</label>
+                    <div class="volume-wrap">
+                        <input type="range" id="volume-slider" min="0" max="100" value="55">
+                        <span id="volume-val">55%</span>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <label>CRT Scanlines</label>
+                    <button id="btn-scanlines-toggle" class="toggle-btn active">Enabled</button>
+                </div>
+                <div class="setting-row">
+                    <label>Hyper Warp Starfield</label>
+                    <button id="btn-warp-toggle" class="toggle-btn active">Cruise</button>
+                </div>
+                <button id="btn-settings-done" class="btn-done">[ Done ]</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rules & Conditions Modal -->
+    <div id="modal-rules" class="overlay hidden modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>RULES & CONDITIONS</h2>
+                <p class="modal-sub">BACON_404 tournament & match protocol</p>
+                <button id="btn-rules-close" class="modal-close">X</button>
+            </div>
+            <div class="modal-body rules-body">
+                <div class="rule-section">
+                    <div class="rule-num">01</div>
+                    <div class="rule-text">
+                        <strong>STOLEN PIXEL MODELS</strong>
+                        <p>All fighters, weapons, and sprites in Sector-404 are stolen free models. Random properties and virus flags apply per run.</p>
+                    </div>
+                </div>
+                <div class="rule-section">
+                    <div class="rule-num">02</div>
+                    <div class="rule-text">
+                        <strong>ZERO MERCY CLAUSE</strong>
+                        <p>Death means permanent DataStore corruption. Your backpack is wiped. Only Robux, GamePasses, and Limiteds survive.</p>
+                    </div>
+                </div>
+                <div class="rule-section">
+                    <div class="rule-num">03</div>
+                    <div class="rule-text">
+                        <strong>VICTORY CONDITION</strong>
+                        <p>Reach ServerScriptService before the 60:00 shutdown timer hits zero. Execute Undo() or face the AntiCheat boss.</p>
+                    </div>
+                </div>
+                <button id="btn-rules-back" class="btn-back">[ Back to Preview ]</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gameplay Arena -->
+    <div id="screen-arena" class="overlay hidden">
+        <div id="arena-hud">
+            <div class="arena-hud-left">
+                <span id="arena-timer">60:00</span>
+                <span id="arena-hp">HP: 100</span>
+                <span id="arena-mem">MEM: 100%</span>
+                <span id="arena-cash">$Cash: 0</span>
+            </div>
+            <div class="arena-hud-right">
+                <span id="arena-player"></span>
+                <button id="arena-exit-btn">[ EXIT TO MENU ]</button>
+            </div>
+        </div>
+        <div id="arena-controls-hint">
+            A/D Move · Shift Sprint · Space Jump · Click/J Attack · Hold Q Slow-Mo
+        </div>
+        <div id="arena-msg">Sector-404 arena loading&hellip;</div>
+        <canvas id="arena-canvas"></canvas>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
