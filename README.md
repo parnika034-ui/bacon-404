@@ -2,7 +2,8 @@
 
 🎮 **Play Live Now:** [bacon-404.surge.sh](https://bacon-404.surge.sh)
 
-play on playgama-[![Play BACON_404 on Playgama](https://shields.io)]([[[https://playgama.a](http://url9687.playgama.com/ls/click?upn=u001.S4qpOFyIxDgIAYrsjV-2Bnc5MCOo4o7ngn-2FLKhVe1aJgjEivKm-2FtEToxHKmY4cfpbJsrf7llHbVJEE-2B7QpLo5NAQ-3D-3Dj9j1_RiA-2Bz-2BYSW4p0jnhxXFwyvS2g4-2BZGCGuUY6dB-2BSxu-2BfXJOtzQ7Uwk-2FeA5d3rOqfOM7R5K573t3I7TB-2FQoUWCQiS4KXwxbA03IvwfUeehbxx22LWtOINcI4HqeNzLlMZI83WYTpZXAzJ7Rc8s9qUKF-2Bq2d4hn98LLkZnRTnGqieesvVBReLGJQs16ZnFX4Kd7L89T5ZjKFM2BBD4UcLvh3epkcmvv8neRVcfgbubVzX8fFCUNGcTMkD-2FyDtotlthhQ46ZZacrkwRB-2F1-2BQ1eRaS81qiuG31Us-2FEK-2BsP7H0tWNSBIJpTvGbOEvY2czwxZDKaVSkqGoc-2FH32u13TbBWxTOocESbV7iQdskr8lX4YrmlWBIhHMCG9RsYfg1Z0Wcfw6QNTRBsGaGu06P1dCr-2F-2FwMAOB-2FylVTW-2Bm2LX5-2FX9-2BGT6NXcsk6Q-2BoUBpaE1CEmNokkkc-2BaDNGhtfNjJkP-2B6JA8vO1iNs29Nr8TnHJ5-2BYXiJk-3D)i](https://playgama.com/sandbox/game/5xqnqzscpfvuyz)](https://playgama.com/sandbox/game/5xqnqzscpfvuyz))
+🕹️ **Play on Playgama:** [playgama.ai/play/5xqnqzscpfvuyz](playgama.com/game/5xqnqzscpfvuyz)
+
 
 **BACON_404** is a fast-paced, 3-level cyberpunk 2D action-platformer built with **React, TypeScript, and HTML5 Canvas**.
 
